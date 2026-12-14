@@ -1,24 +1,24 @@
 # stefanoud-lgtm.github.io
 
-# Il mio sito
+# My website
 
-Sono Stefano, costruisco AI in locale e robot.
+I'm Stefano. I build local AI and robots.
 
-**Sito:** https://stefanoud-lgtm.github.io/
+**Website:** https://stefanoud-lgtm.github.io/
 
-## Cosa c'è
-- Un tabellone a palette: scrivi il tuo nome e lo compone
-- Un globo 3D che gira e si ferma sul Friuli
-- I miei progetti: Synapse e Sentinel Robot Mini
+## Features
+- Split-flap board: type your name and watch it appear
+- 3D globe that spins and lands on Friuli, Italy
+- Italian and English, with an IT / EN switch
 
-## Com'è fatto
-Un solo file, `index.html`, con HTML, CSS e JavaScript.
-Nessuna libreria e nessuna installazione: il globo è disegnato in WebGL.
-Tabellone e menu si ispirano a componenti di Aceternity UI.
+## How it's made
+A single `index.html` file with HTML, CSS and JavaScript.
+No libraries, nothing to install: the globe is drawn with WebGL.
+The board and menu are inspired by Aceternity UI components.
 
-## Progetti
-- [Synapse](https://github.com/stefanoud-lgtm/Local-AI-Web-App): assistente AI privato che gira sul PC
-- [Sentinel Robot Mini](https://github.com/stefanoud-lgtm/Sentinel-Robot-Mini): robot di pattuglia stampato in 3D
+## Projects
+- [Synapse](https://github.com/stefanoud-lgtm/Local-AI-Web-App): a private AI assistant that runs on my PC
+- [Sentinel Robot Mini](https://github.com/stefanoud-lgtm/Sentinel-Robot-Mini): a 3D-printed patrol robot
 
-## Contatti
+## Contact
 licensing@thexxaixx.uk
