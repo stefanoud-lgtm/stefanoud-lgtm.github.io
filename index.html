@@ -55,6 +55,10 @@
   .flap.bot { transform-origin:top; }
   .cell::after { content:""; position:absolute; left:0; right:0; top:50%; height:max(.5px,.1cqw); background:var(--nero); z-index:3; }
 
+  .chi { max-width:none; margin-bottom:clamp(24px,4vh,44px); color:var(--bianco); font-size:clamp(28px,4.2vw,56px); line-height:1.05; letter-spacing:-.035em; text-align:center; }
+  .chi span { display:block; }
+  .chi { text-wrap:balance; }
+  @media (max-height:500px) { .chi { font-size:22px; margin-bottom:12px; } }
   .scrivi { display:flex; gap:12px; max-width:460px; margin:28px auto 0; }
   .scrivi input { flex:1; min-width:0; padding:10px 2px; border:0; border-bottom:2px solid var(--bianco); border-radius:0; background:none; color:var(--bianco); font:inherit; font-size:17px; }
   .scrivi input::placeholder { color:#8a8a8e; }
@@ -93,7 +97,7 @@
     100% { transform:none; }
   }
 
-  .progetto { display:grid; grid-template-columns:7fr 5fr; gap:clamp(24px,4vw,56px); align-items:end; }
+  .progetto { display:grid; grid-template-columns:7fr 5fr; gap:clamp(24px,4vw,56px); align-items:center; }
   .progetto + .progetto { margin-top:clamp(64px,8vw,112px); }
   .progetto img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
   .progetto:nth-of-type(even) { grid-template-columns:5fr 7fr; }
@@ -147,12 +151,13 @@
   </div>
 </header>
 <main>
-  <div class="wrap"><div class="board" id="board" role="img"></div>
+  <div class="wrap"><h1 class="chi"><span>Sono Stefano.</span> Costruisco AI in locale e robot.</h1>
+    <div class="board" id="board" role="img"></div>
     <form class="scrivi" id="scrivi" autocomplete="off">
       <input id="nome" type="text" maxlength="22" placeholder="Scrivi il tuo nome" aria-label="Scrivi il tuo nome sul tabellone" enterkeyhint="go">
       <button type="submit">Componi</button>
     </form>
-    <p class="firma"><span>Stefano</span><span>AI in locale · Robotica · Friuli</span><a href="#chi-sono">Scorri ↓</a></p>
+    <p class="firma"><span>Friuli</span><a href="#chi-sono">Scorri ↓</a></p>
   </div>
 </main>
 <section id="chi-sono">
