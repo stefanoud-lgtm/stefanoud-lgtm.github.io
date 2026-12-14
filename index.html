@@ -28,6 +28,9 @@
   .voci a { position:relative; z-index:1; padding:8px 14px; white-space:nowrap; }
   .evidenza { position:absolute; top:0; bottom:0; left:0; width:0; border-radius:999px; pointer-events:none; opacity:0; background:rgba(240,239,244,.18); transition:opacity .3s; will-change:transform; }
   .bar .cta { padding:9px 20px; border-radius:999px; background:var(--rosso); color:var(--nero); font-weight:700; }
+  .lingua { margin-left:auto; margin-right:10px; padding:8px 6px; border:0; background:none; color:inherit; font:inherit; font-size:14px; white-space:nowrap; cursor:pointer; }
+  .lingua span { opacity:.5; }
+  .lingua span.attiva { opacity:1; font-weight:700; }
   .toggle, .menu { display:none; }
   @media (max-width:1023px) {
     .voci, .bar > .cta { display:none; }
@@ -139,6 +142,7 @@
       <a href="#competenze">Competenze</a>
       <a href="#appunti">Appunti</a>
     </nav>
+    <button class="lingua" type="button" translate="no"><span data-l="it">IT</span> / <span data-l="en">EN</span></button>
     <a class="cta" href="#contattami">Contattami</a>
     <button class="toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
     <nav class="menu" id="menu" aria-label="Mobile">
@@ -226,13 +230,24 @@
 </section>
 <footer><div class="dentro"><span>© 2026 Stefano</span><a href="#">Torna su ↑</a></div></footer>
 <script>
-const MESSAGES = [
+const MESSAGES = {
+it: [
   "Inizia prima di sentirti pronto.",
   "Ogni errore ti insegna qualcosa.",
   "Piccoli passi, ogni giorno.",
   "Se non funziona, riprova.",
   "Costruisci quello che immagini.",
-];
+],
+en: [
+  "Start before you feel ready.",
+  "Every mistake teaches you something.",
+  "Small steps, every day.",
+  "If it fails, try again.",
+  "Build what you imagine.",
+]};
+// Lingua: l'ultima scelta, altrimenti quella del browser (italiano o inglese)
+let lingua = /^it\b/i.test(navigator.language) ? "it" : "en";
+try { const scelta = localStorage.getItem("lingua"); if (scelta === "it" || scelta === "en") lingua = scelta; } catch {}
 const STRETTO = innerWidth < 600;
 const ROWS = STRETTO ? 5 : 4, COLS = STRETTO ? 13 : 22;
 document.getElementById("board").style.setProperty("--cols", COLS);
@@ -332,7 +347,7 @@ function impagina(testo) {
 }
 
 let indice = 0;
-function mostra(testo = MESSAGES[indice]) {
+function mostra(testo = MESSAGES[lingua][indice]) {
   board.setAttribute("aria-label", testo);
   const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   [...impagina(testo)].forEach((ch, i) => {
@@ -341,10 +356,9 @@ function mostra(testo = MESSAGES[indice]) {
   });
 }
 
-mostra();
 // Se la scheda non è in vista, il tabellone aspetta
 const prossimo = () => {
-  if (!document.hidden) { indice = (indice + 1) % MESSAGES.length; mostra(); }
+  if (!document.hidden) { indice = (indice + 1) % MESSAGES[lingua].length; mostra(); }
   attesa = setTimeout(prossimo, INTERVALLO);
 };
 let attesa = setTimeout(prossimo, INTERVALLO);
@@ -357,10 +371,77 @@ document.getElementById("scrivi").addEventListener("submit", e => {
   const nome = campo.value.trim().replace(/\s+/g, " ");
   if (!nome) { campo.focus(); return; }
   clearTimeout(attesa);
-  mostra("CIAO\n" + nome);
+  mostra((lingua === "it" ? "CIAO\n" : "HELLO\n") + nome);
   attesa = setTimeout(prossimo, INTERVALLO * 2);
   campo.blur(); // sul telefono chiude la tastiera, così il tabellone si vede
 });
+// Traduzione: la pagina è scritta in italiano, qui c'è l'inglese di ogni frase
+const EN = {
+ "Chi sono": "About",
+ "Progetti": "Projects",
+ "Competenze": "Skills",
+ "Appunti": "Notes",
+ "Contattami": "Contact me",
+ "Principale": "Main",
+ "Sono Stefano.": "I'm Stefano.",
+ "Costruisco AI in locale e robot.": "I build local AI and robots.",
+ "Scrivi il tuo nome": "Type your name",
+ "Scrivi il tuo nome sul tabellone": "Type your name on the board",
+ "Componi": "Show it",
+ "Scorri ↓": "Scroll ↓",
+ "Sono Stefano, ho 17 anni e vivo in Friuli. Studio ragioneria e nel tempo libero costruisco cose: un assistente AI che gira sul mio PC e un piccolo robot che pattuglia le stanze.": "I'm Stefano, I'm 17 and I live in Friuli, Italy. I study accounting, and in my spare time I build things: an AI assistant that runs on my PC and a small robot that patrols rooms.",
+ "Mi incuriosiscono l'intelligenza artificiale in locale, Linux e le reti.": "I'm curious about local artificial intelligence, Linux and networks.",
+ "Globo con un segnaposto in Friuli": "Globe with a pin on Friuli",
+ "Un assistente AI privato che gira interamente sul PC, offline se non decido io. Cerca nei documenti citando le fonti, ha una memoria cifrata e la voce senza internet.": "A private AI assistant that runs entirely on the PC, offline unless I decide otherwise. It searches documents and cites its sources, has encrypted memory and works with voice without the internet.",
+ "Ollama · Windows · RTX 3050 8 GB · In sviluppo": "Ollama · Windows · RTX 3050 8 GB · In development",
+ "Vedi su GitHub ↗": "View on GitHub ↗",
+ "Un robot di circa 18 cm che pattuglia gli ambienti, evita gli ostacoli e trasmette video dal vivo. Scocca stampata in 3D, progettata in Fusion.": "A robot about 18 cm in size that patrols rooms, avoids obstacles and streams live video. 3D-printed body, designed in Fusion.",
+ "ESP32 · Lidar · Stampa 3D · In sviluppo": "ESP32 · Lidar · 3D printing · In development",
+ "Schermata di accesso di Synapse": "Synapse login screen",
+ "Modello 3D di Sentinel Robot Mini": "3D model of Sentinel Robot Mini",
+ "AI in locale": "Local AI",
+ "Modelli con Ollama, ricerca nei documenti, voce offline.": "Models with Ollama, document search, offline voice.",
+ "Robotica ed elettronica": "Robotics and electronics",
+ "ESP32, sensori di distanza, alimentazione, firmware e CAD.": "ESP32, distance sensors, power, firmware and CAD.",
+ "Linux e reti": "Linux and networks",
+ "Le sto esplorando, insieme all'accesso remoto sicuro con Cloudflare Tunnel.": "I'm exploring them, along with secure remote access through Cloudflare Tunnel.",
+ "Il problema del pavimento": "The floor problem",
+ "I sensori davanti segnavano sempre circa 148 mm: stavano misurando il pavimento. Li ho inclinati di 15° verso l'alto, con un supporto stampato su misura.": "The front sensors always read about 148 mm: they were measuring the floor. I tilted them 15° upwards, with a custom printed mount.",
+ "Tre sensori, un solo indirizzo": "Three sensors, one address",
+ "I tre VL53L0X partono tutti da 0x29 e sul bus I²C si pestano i piedi. Ora li accendo uno alla volta e a ciascuno assegno un indirizzo nuovo.": "All three VL53L0X start at 0x29 and clash on the I²C bus. Now I power them up one at a time and give each a new address.",
+ "Per informazioni e collaborazioni, scrivimi.": "For questions and collaborations, write to me.",
+ "Torna su ↑": "Back to top ↑"
+};
+const TITOLI = { it: document.title, en: "Stefano · Local AI and robotics" };
+const testi = [];
+const giro = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (giro.nextNode()) {
+  const n = giro.currentNode, it = n.nodeValue, chiave = it.trim();
+  if (EN[chiave]) testi.push(en => n.nodeValue = en ? it.replace(chiave, () => EN[chiave]) : it);
+}
+for (const nome of ["alt", "aria-label", "placeholder"]) document.querySelectorAll(`[${nome}]`).forEach(el => {
+  const it = el.getAttribute(nome);
+  if (EN[it]) testi.push(en => el.setAttribute(nome, en ? EN[it] : it));
+});
+const tasto = document.querySelector(".lingua");
+function traduci() {
+  const en = lingua === "en";
+  document.documentElement.lang = lingua;
+  document.title = TITOLI[lingua];
+  testi.forEach(f => f(en));
+  tasto.querySelectorAll("span").forEach(x => x.classList.toggle("attiva", x.dataset.l === lingua));
+  tasto.setAttribute("aria-label", en ? "Passa all'italiano" : "Switch to English");
+  clearTimeout(attesa);
+  indice = 0;
+  mostra();
+  attesa = setTimeout(prossimo, INTERVALLO);
+}
+tasto.addEventListener("click", () => {
+  lingua = lingua === "it" ? "en" : "it";
+  try { localStorage.setItem("lingua", lingua); } catch {}
+  traduci();
+});
+traduci();
 // Navbar
 const navbar = document.getElementById("navbar");
 const toggle = navbar.querySelector(".toggle");
@@ -406,7 +487,7 @@ function passo(ora) {
 const bar = navbar.querySelector(".bar");
 const forma = molla(120, 21, () => {
   const piena = Math.min(1280, document.documentElement.clientWidth - 24);
-  const stretta = innerWidth >= 1024 ? Math.max(piena * .46, 760) : piena * .94;
+  const stretta = innerWidth >= 1024 ? Math.max(piena * .46, 840) : piena * .94;
   bar.style.width = piena + (stretta - piena) * forma.x + "px";
   bar.style.transform = `translateY(${10 + 8 * forma.x}px)`;
 });
