@@ -21,4 +21,4 @@ The board and menu are inspired by Aceternity UI components.
 - [Sentinel Robot Mini](https://github.com/stefanoud-lgtm/Sentinel-Robot-Mini): a 3D-printed patrol robot
 
 ## Contact
-licensing@thexxaixx.uk
+Information and collaborations: info@thexxaixx.uk
